@@ -1,3 +1,7 @@
 .cache
 .vscode
 client.json
+
+client.json
+
+__pycache__/
