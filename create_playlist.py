@@ -8,7 +8,7 @@ with open('client.json') as f:
     config = json.load(f)
 CLIENT_ID = config['CLIENT_ID']
 CLIENT_SECRET = config['CLIENT_SECRET']
-REDIRECT_URI = 'http://localhost:8888/callback'
+REDIRECT_URI = 'http://127.0.0.1:8888/callback' # We match this thing 
 SCOPE = 'playlist-modify-public playlist-modify-private user-library-read'
 
 # Authenticate and create a Spotipy client
@@ -23,7 +23,13 @@ user_id = sp.current_user()['id']
 # Create a new playlist
 playlist_name = "All My Saved Songs"
 playlist_description = "A compilation of all my saved albums and liked songs."
-playlist = sp.user_playlist_create(user=user_id, name=playlist_name, public=False, description=playlist_description)
+#playlist = sp.user_playlist_create(user=user_id, name=playlist_name, public=False, description=playlist_description)
+playlist = sp.current_user_playlist_create(
+    name=playlist_name, 
+    public=False, 
+    description=playlist_description
+)
+
 playlist_id = playlist['id']
 print(f"Created playlist '{playlist_name}'")
 
